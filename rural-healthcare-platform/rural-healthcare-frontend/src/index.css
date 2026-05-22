@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #faf8f3;
+    --color-surface: #ffffff;
+    --color-border: #e8e2d8;
+    --color-text: #1a1a18;
+    --color-muted: #6b6b5f;
+    --color-primary: #2d6a30;
+    --color-primary-hover: #255528;
+    --color-accent: #db6b28;
+  }
+
+  html {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-forest-700 text-white
+           font-body font-medium rounded-lg text-sm
+           hover:bg-forest-800 active:scale-[0.98]
+           transition-all duration-150 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 bg-white text-forest-700
+           font-body font-medium rounded-lg text-sm border border-forest-200
+           hover:bg-forest-50 active:scale-[0.98]
+           transition-all duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700
+           font-body font-medium rounded-lg text-sm border border-red-100
+           hover:bg-red-100 active:scale-[0.98]
+           transition-all duration-150;
+  }
+
+  /* ── Form Inputs ─────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-3.5 py-2.5 bg-white border border-stone-200 rounded-lg
+           text-sm font-body text-gray-900 placeholder-stone-400
+           focus:outline-none focus:ring-2 focus:ring-forest-400 focus:border-transparent
+           transition-all duration-150;
+  }
+
+  .input-label {
+    @apply block text-xs font-medium text-stone-500 uppercase tracking-wider mb-1.5;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-xl border border-stone-100 shadow-card
+           transition-all duration-200;
+  }
+
+  .card-hover {
+    @apply hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-forest-50 text-forest-700 border border-forest-100;
+  }
+
+  .badge-gray {
+    @apply badge bg-stone-100 text-stone-600;
+  }
+
+  .badge-orange {
+    @apply badge bg-clay-50 text-clay-700 border border-clay-100;
+  }
+
+  /* ── Skeleton shimmer ────────────────────────────────────────────── */
+  .skeleton {
+    @apply bg-gradient-to-r from-stone-100 via-stone-50 to-stone-100
+           bg-[length:200%_100%] animate-shimmer rounded;
+  }
+
+  /* ── Page header ─────────────────────────────────────────────────── */
+  .page-header {
+    @apply mb-8 pb-6 border-b border-stone-100;
+  }
+
+  /* ── Scrollbar ───────────────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #d4cec4; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #b8b2a8; }
+}
